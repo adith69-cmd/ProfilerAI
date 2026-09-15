@@ -1,3 +1,4 @@
+import os
 from fastapi import FastAPI, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -17,6 +18,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+UPLOAD_DIR = "uploads"
+os.makedirs(UPLOAD_DIR, exist_ok=True)
+
 ALLOWED_EXTENSIONS = (".pdf", ".docx")
 
 
@@ -35,7 +39,7 @@ async def upload_resume(file: UploadFile = File(...)):
     if not _is_allowed(file.filename):
         return {"error": "Only PDF and DOCX resumes are allowed"}
 
-    file_location = f"uploads/{file.filename}"
+    file_location = os.path.join(UPLOAD_DIR, file.filename)
 
     with open(file_location, "wb") as f:
         f.write(await file.read())
@@ -57,7 +61,7 @@ async def generate_questions(file: UploadFile = File(...)):
     if not _is_allowed(file.filename):
         return {"error": "Only PDF and DOCX resumes are allowed"}
 
-    file_location = f"uploads/{file.filename}"
+    file_location = os.path.join(UPLOAD_DIR, file.filename)
 
     with open(file_location, "wb") as f:
         f.write(await file.read())
