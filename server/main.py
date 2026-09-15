@@ -17,6 +17,12 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+ALLOWED_EXTENSIONS = (".pdf", ".docx")
+
+
+def _is_allowed(filename: str) -> bool:
+    return bool(filename) and filename.lower().endswith(ALLOWED_EXTENSIONS)
+
 
 @app.get("/")
 def home():
@@ -26,8 +32,8 @@ def home():
 @app.post("/upload-resume")
 async def upload_resume(file: UploadFile = File(...)):
 
-    if not file.filename.endswith(".pdf"):
-        return {"error": "Only PDF resumes are allowed"}
+    if not _is_allowed(file.filename):
+        return {"error": "Only PDF and DOCX resumes are allowed"}
 
     file_location = f"uploads/{file.filename}"
 
@@ -48,8 +54,8 @@ async def upload_resume(file: UploadFile = File(...)):
 @app.post("/generate-questions")
 async def generate_questions(file: UploadFile = File(...)):
 
-    if not file.filename.endswith(".pdf"):
-        return {"error": "Only PDF resumes are allowed"}
+    if not _is_allowed(file.filename):
+        return {"error": "Only PDF and DOCX resumes are allowed"}
 
     file_location = f"uploads/{file.filename}"
 
