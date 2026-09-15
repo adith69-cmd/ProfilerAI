@@ -1,4 +1,6 @@
 # ProfilerAI
+**Live demo:** https://your-vercel-url.vercel.app
+**Backend:** https://profilerai.onrender.com
 
 **AI-powered resume analysis and interview preparation assistant.**
 
