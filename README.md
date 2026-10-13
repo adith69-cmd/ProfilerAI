@@ -55,3 +55,9 @@ Ongoing — actively being developed as a practical AI career assistant.
 ---
 
 **Built with Python + FastAPI + React + Gemini AI**
+
+### Deployment note
+HF serverless Inference API does not support PEFT adapters directly
+(returns "not a chat model"). The v2 endpoint runs the merged model
+locally via `transformers` + `peft`. For S10 the deployed demo uses a
+HuggingFace Space with the same code path, running on the free CPU tier.
