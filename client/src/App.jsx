@@ -152,13 +152,13 @@ export default function App() {
               <div>
                 <div className="archive-label-sub mb-1.5">stack:</div>
                 <div className="archive-body-tight">
-                  FastAPI · React · Gemini 3.6
+                  FastAPI · React · Gemini API
                 </div>
               </div>
               <div>
                 <div className="archive-label-sub mb-1.5">status:</div>
                 <div className="archive-body-tight">
-                  Operational · Locally hosted
+                  Operational · Cloud deployed
                 </div>
               </div>
             </div>
